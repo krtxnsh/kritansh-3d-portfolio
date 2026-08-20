@@ -9,9 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 // Replace these with your real links.
 const links = [
   { label: "Email Me", href: "https://mail.google.com/mail/?view=cm&fs=1&to=kritanshchilwal@gmail.com", icon: Mail, primary: true },
-  { label: "GitHub", href: "https://github.com/", icon: GithubIcon },
-  { label: "LinkedIn", href: "https://linkedin.com/", icon: LinkedinIcon },
-  { label: "Instagram", href: "https://instagram.com/", icon: InstagramIcon },
+  { label: "GitHub", href: "https://github.com/krtxnsh", icon: GithubIcon },
+  { label: "LinkedIn", href: "https://linkedin.com/in/kritansh-chilwal-90b399364", icon: LinkedinIcon },
+  { label: "Instagram", href: "https://instagram.com/krtxnsh", icon: InstagramIcon },
 ];
 
 export default function Contact() {
