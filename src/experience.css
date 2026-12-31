@@ -175,7 +175,7 @@ html[data-motion=paused] .bubble-field { transform: none }
 @media(prefers-reduced-motion:reduce) {
   .stage h1.hero-marquee { animation: none; top: 28%; font-size: min(12vw,18svh); white-space: normal; width: 100%; padding: 0 5vw; line-height: 1; color: #fff }
   .stage h1.hero-marquee::before { content: "Kritansh Chilwal" }
-  .stage h1.hero-marquee span { display: none }
+  .stage h1.hero-marquee span { display: none !important }
   .hero-nameplate { top: 42%; height: 30% }
   .discover h2 span { color: #fff; transform: none }
   .tool-tile { animation: none }
