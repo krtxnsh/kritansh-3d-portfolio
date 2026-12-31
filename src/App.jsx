@@ -6,6 +6,9 @@ import Projects from "./components/Projects";
 import DesignGallery from "./components/DesignGallery";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import { MotionProvider } from "./components/Motion";
+import Discover from "./components/Discover";
+import SkillCloud from "./components/SkillCloud";
 
 export default function App() {
   useEffect(() => {
@@ -15,16 +18,18 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <MotionProvider>
       <Navbar/>
       <main>
         <Hero/>
         <Background/>
+        <Discover/>
         <Projects/>
         <DesignGallery/>
         <About/>
+        <SkillCloud/>
       </main>
       <Contact/>
-    </>
+    </MotionProvider>
   );
 }

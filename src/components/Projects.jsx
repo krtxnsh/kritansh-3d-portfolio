@@ -30,7 +30,7 @@ export default function Projects() {
   return <section className="section" id="projects">
     <div className="project-strip">
       <div className="section-heading">
-        <h2>Ideas made<br/>interactive.</h2>
+        <h2>Selected projects</h2>
         <a className="pill" href="https://github.com/krtxnsh?tab=repositories" target="_blank" rel="noreferrer">
           <GithubIcon/> GitHub <ArrowUpRight size={16}/>
         </a>

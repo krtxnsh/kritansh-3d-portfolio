@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
-  ["hero", "Home"], ["projects", "Projects"], ["designs", "Gallery"], ["about", "About"],
+  ["hero", "Home"], ["projects", "Projects"], ["designs", "Gallery"], ["about", "About"], ["toolkit", "Tools"],
 ];
 
 export default function Navbar() {

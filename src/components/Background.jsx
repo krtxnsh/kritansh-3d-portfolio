@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import { useMediaFlags } from "../useMediaFlags";
+import { useMotion } from "./motionContext";
 
 export default function Background() {
   const canvas = useRef(null);
-  const { reducedMotion } = useMediaFlags();
+  const { stopped: reducedMotion } = useMotion();
   useEffect(() => {
     if (reducedMotion) return;
     let cancelled = false;
