@@ -5,7 +5,7 @@ export default function About() {
   return <section id="about" className="section">
     <div>
       <h2>About me</h2>
-      <a href="/resume/resume.pdf" download className="pill">Résumé <Download size={17}/></a>
+      <a href="/resume/resume.pdf" download="Kritansh_Chilwal_Resume.pdf" className="pill">Résumé <Download size={17}/></a>
     </div>
     <div className="bio">
       <p>I’m Kritansh Chilwal, a computer science student, developer and graphic designer.</p>
