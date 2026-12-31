@@ -1,2 +1,2 @@
-Add your resume as resume.pdf in this folder — the "Download Resume"
-link in the Contact section already points to /resume/resume.pdf
+Replace resume.pdf with the latest PDF. The About section links to /resume/resume.pdf.
+The public download name is set in src/components/About.jsx and vercel.json.
