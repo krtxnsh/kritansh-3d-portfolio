@@ -1,28 +1,28 @@
-import CustomCursor from "./components/CustomCursor";
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import TechStack from "./components/TechStack";
 import Projects from "./components/Projects";
 import DesignGallery from "./components/DesignGallery";
-import CreativeSkills from "./components/CreativeSkills";
+import About from "./components/About";
 import Contact from "./components/Contact";
 
 export default function App() {
+  useEffect(() => {
+    // Deep links may resolve before React mounts the section elements.
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
     <>
-      <div className="noise" />
-      <CustomCursor />
-      <Navbar />
+      <Navbar/>
       <main>
-        <Hero />
-        <About />
-        <TechStack />
-        <Projects />
-        <DesignGallery />
-        <CreativeSkills />
-        <Contact />
+        <Hero/>
+        <Projects/>
+        <DesignGallery/>
+        <About/>
       </main>
+      <Contact/>
     </>
   );
 }

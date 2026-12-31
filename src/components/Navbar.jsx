@@ -1,95 +1,52 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
-const LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Stack", href: "#stack" },
-  { label: "Projects", href: "#projects" },
-  { label: "Designs", href: "#designs" },
-  { label: "Contact", href: "#contact" },
+const links = [
+  ["hero", "Home"], ["projects", "Projects"], ["designs", "Gallery"], ["about", "About"],
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState("hero");
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const sections = [...links, ["contact"]].map(([id]) => document.getElementById(id));
+    function update() {
+      setSolid(window.scrollY > 48);
+      setCurrent(sections.findLast(el => el.getBoundingClientRect().top <= innerHeight * .35)?.id ?? "hero");
+    }
+    function escape(e) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("keydown", escape);
+    };
   }, []);
 
-  const go = (href) => {
-    setOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  return (
-    <header className="fixed top-0 inset-x-0 z-50 flex justify-center pt-4 sm:pt-6 px-4">
-      <nav
-        className={`w-full max-w-5xl flex items-center justify-between rounded-full px-5 sm:px-6 py-3 glass transition-shadow duration-500 ${
-          scrolled ? "shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]" : ""
-        }`}
-      >
-        <button
-          data-cursor-hover
-          onClick={() => go("#hero")}
-          className="font-display font-medium tracking-tight text-sm sm:text-base"
-        >
-          Kritansh
-        </button>
-
-        <ul className="hidden md:flex items-center gap-8">
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <button
-                data-cursor-hover
-                onClick={() => go(l.href)}
-                className="text-xs tracking-wide uppercase text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors"
-              >
-                {l.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden md:flex items-center gap-2 text-[0.68rem] font-mono uppercase tracking-wider text-[var(--color-ink-muted)]">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-          </span>
-          Available for creative projects
-        </div>
-
-        <button
-          data-cursor-hover
-          className="md:hidden text-[var(--color-ink)]"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </nav>
-
-      {open && (
-        <div className="md:hidden fixed inset-0 top-20 z-40 px-4">
-          <div className="glass rounded-3xl p-6 flex flex-col gap-1">
-            {LINKS.map((l) => (
-              <button
-                key={l.href}
-                onClick={() => go(l.href)}
-                className="text-left py-3 text-lg font-display border-b border-[var(--color-line)] last:border-none"
-              >
-                {l.label}
-              </button>
-            ))}
-            <div className="pt-4 flex items-center gap-2 text-[0.68rem] font-mono uppercase tracking-wider text-[var(--color-ink-muted)]">
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-              Available for creative projects
-            </div>
-          </div>
-        </div>
-      )}
-    </header>
-  );
+  return <header className={solid || open ? "navbar solid" : "navbar"} onBlur={e => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+  }}>
+    <a href="#hero" className="logo" aria-label="Kritansh Chilwal home" onClick={() => setOpen(false)}>
+      <svg viewBox="0 0 53 36" width="53" fill="currentColor" aria-hidden="true">
+        <path d="M1 2h8v13L21 2h10L16 18l15 16H20L9 22v12H1z"/>
+        <path d="M52 9a17 17 0 1 0 0 18l-6.5-4.4a9.3 9.3 0 1 1 0-9.2Z"/>
+      </svg>
+    </a>
+    <button className="menu" aria-label={open ? "Close navigation" : "Open navigation"} aria-controls="nav" aria-expanded={open} onClick={() => setOpen(!open)}>
+      {open ? <X/> : <Menu/>}
+    </button>
+    <nav id="nav" className={open ? "open" : ""} aria-label="Main">
+      {links.map(([id, label]) => <a key={id} href={"#" + id}
+        aria-current={current === id ? "location" : undefined}
+        onClick={() => setOpen(false)}>{label}</a>)}
+    </nav>
+    <a className="talk pill" href="#contact" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={18}/></a>
+  </header>;
 }

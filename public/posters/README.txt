@@ -1,2 +1,2 @@
-Drop poster/design images here and reference them from
-src/data/posters.js, e.g. image: "/posters/poster-01.jpg"
+Place JPG, PNG, WebP or AVIF designs in this folder and rebuild.
+The filename becomes the default title. Optional captions and ordering are in src/data/posters.js.

@@ -1,31 +1,17 @@
 import { useEffect, useState } from "react";
 
-// Central place for the two flags that scale back the 3D experience:
-// - isMobile: smaller viewport, no hover → simplify geometry/particles
-// - reducedMotion: user OS preference → cut ambient motion & scroll fx
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
 export function useMediaFlags() {
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 860 : false
-  );
   const [reducedMotion, setReducedMotion] = useState(
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false
+    () => window.matchMedia(motionQuery).matches
   );
-
   useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < 860);
-    window.addEventListener("resize", onResize);
-
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener?.("change", onChange);
-
-    return () => {
-      window.removeEventListener("resize", onResize);
-      mq.removeEventListener?.("change", onChange);
-    };
+    const media = window.matchMedia(motionQuery);
+    const onChange = event => setReducedMotion(event.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, []);
 
-  return { isMobile, reducedMotion };
+  return { reducedMotion };
 }
