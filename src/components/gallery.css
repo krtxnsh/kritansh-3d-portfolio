@@ -1,0 +1,77 @@
+.gallery-actions { display: flex; align-items: center; gap: 14px }
+.carousel {
+  --print: min(24vw, 39svh, 460px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--print) * 1.39);
+  perspective: calc(var(--print) * 3.9);
+  /* Flatten each poster independently so the rear cards remain clickable. */
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  margin: 0 calc(-1 * var(--edge)) 5svh;
+}
+.carousel:active, .carousel:active .print { cursor: grabbing }
+.print {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--print);
+  height: calc(var(--print)*1.29);
+  opacity: 0;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+.print[aria-current] { cursor: zoom-in }
+.paper {
+  position: relative;
+  display: block;
+  box-shadow: 0 14px 45px #0009, 0 1px 1px #edfff98c;
+  border-radius: 5px;
+  transition: transform .35s;
+  pointer-events: none;
+  -webkit-box-reflect: below 9px linear-gradient(transparent 84%, #0003);
+}
+.paper > img {
+  width: auto;
+  height: auto;
+  max-width: var(--print);
+  max-height: calc(var(--print)*1.29);
+  border-radius: inherit;
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg,#aacdc636,transparent 27%), #021911;
+  opacity: var(--shade);
+  box-shadow: inset 0 0 0 1px #daffeb88;
+}
+.print:hover .paper { transform: translateY(-2%) }
+.print:hover .paper::after { opacity: 0 }
+.zoom { position: absolute; bottom: 12px; right: 12px; background: #00160fbb; opacity: 0; transition: opacity .25s }
+.print:hover .zoom,.print:focus-visible .zoom { opacity: 1 }
+#designs .controls { position: relative; min-height: 62px }
+#designs figure > img { animation: open-print .38s cubic-bezier(.2,.8,.24,1) }
+@keyframes open-print {
+  from { transform: perspective(1000px) translateZ(-120px) rotateY(-8deg); opacity: .15 }
+}
+@media (max-width: 920px) and (orientation: portrait) {
+  .carousel { --print: min(48vw, 37svh) }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #designs { padding-top: 7svh }
+  .carousel { --print: min(62vw, 38svh) }
+  .zoom { display: none }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #designs .section-heading { flex-direction: row; align-items: center; margin-bottom: 6px }
+  #designs h2 { font-size: 6vw }
+  .carousel { --print: 34svh; margin-bottom: 2svh }
+  .gallery-actions { gap: 6px }
+  .toggle button { padding: 8px 10px }
+}

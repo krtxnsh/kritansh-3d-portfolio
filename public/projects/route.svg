@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 480">
+  <defs>
+    <pattern id="streets" width="134" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <rect width="134" height="102" fill="#09273b"/>
+      <path d="M0 0H134V102H0ZM48 0V102M0 38H134M92 38V102M0 70H48" fill="none" stroke="#14445a" stroke-width="4"/>
+    </pattern>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#296884"/><stop offset="1" stop-color="#063b59"/></linearGradient>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#0d263e" stop-opacity=".05"/><stop offset="1" stop-color="#061726" stop-opacity=".94"/></linearGradient>
+    <g id="pin">
+      <circle r="31" fill="#76ffda" opacity=".18"/><circle r="15" fill="#0c4049" stroke="#c1ffea" stroke-width="7"/>
+    </g>
+  </defs>
+  <path fill="url(#streets)" d="M0 0h740v480H0z"/>
+  <path d="M20 -50C380 140 212 310 780 396" fill="none" stroke="url(#river)" stroke-width="53"/>
+  <path d="M-12 279L316 157 351 175 469 -31M420 500L501 287 680 205 762 25M131 516L281 209 428 284 645 203" fill="none" stroke="#22617a" stroke-width="9"/>
+  <path fill="url(#fade)" d="M0 0h740v480H0z"/>
+  <path d="M121 309L157 231 317 164 425 215 478 104 562 144 589 85" stroke="#54ffcf" stroke-width="8" fill="none" stroke-linejoin="round"/>
+  <use href="#pin" x="121" y="309"/><use href="#pin" x="589" y="85"/>
+  <g transform="translate(372 189) rotate(25)"><circle r="37" fill="#042227" stroke="#54ffcf" stroke-width="4"/>
+    <path d="M-14 -16L21 0 -14 16 -7 0Z" fill="#c4ffea"/></g>
+</svg>

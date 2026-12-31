@@ -18,18 +18,6 @@ export const projects = [
     tech: ["Express", "Prisma", "PostgreSQL"],
   },
   {
-    id: "pool", title: "QuickPool", repo: "QuickPool",
-    summary: "A ride pooling app that brings people on similar routes together.",
-    detail: "Riders can browse routes, join groups and review past trips. Route matching and automated group formation help coordinate shared journeys.",
-    tech: ["React Native", "Expo", "MongoDB", "Node.js"],
-  },
-  {
-    id: "cap", title: "Smart Navigation Cap",
-    summary: "A wearable concept that turns directions into vibrations.",
-    detail: "A Bluetooth connection sends navigation cues to the cap. Small motors signal which way to turn while leaving the wearer’s ears free for street sounds.",
-    tech: ["ESP32", "Bluetooth", "Haptics"],
-  },
-  {
     id: "ride", title: "RideConnect",
     summary: "A ride-sharing concept with driver and passenger dashboards.",
     detail: "The booking flow connects trip requests, GPS tracking, chat and a rider wallet in a single interface.",

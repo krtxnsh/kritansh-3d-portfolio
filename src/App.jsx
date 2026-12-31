@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Background from "./components/Background";
 import Projects from "./components/Projects";
 import DesignGallery from "./components/DesignGallery";
 import About from "./components/About";
@@ -18,6 +19,7 @@ export default function App() {
       <Navbar/>
       <main>
         <Hero/>
+        <Background/>
         <Projects/>
         <DesignGallery/>
         <About/>

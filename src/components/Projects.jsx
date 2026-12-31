@@ -16,10 +16,14 @@ function Artwork({ id }) {
           </div>)}
       </div>)}</div>}
     {id === "rebuild" && image("village_hero_v2.webp")}
-    {id === "memory" && photos.slice(0,3).map(image)}
-    {id === "pool" && image("pool.webp")}
-    {id === "cap" && image("smart-nav-cap.jpg")}
-    {id === "ride" && image("placeholder.jpg")}
+    {id === "memory" && <>
+      {image("family.jpg")}
+      <span>MemoryBridge</span>
+    </>}
+    {id === "ride" && <>
+      {image("route.svg")}
+      <span>RideConnect</span>
+    </>}
   </div>;
 }
 
@@ -34,9 +38,9 @@ export default function Projects() {
         </a>
       </div>
       <div className="projects">
-        {projects.map((item,i) =>
-          <button className={i < 4 ? "project" : "project more"} key={item.id} onClick={() => setSelected(item)}>
-            {i < 4 && <Artwork id={item.id}/>}
+        {projects.map(item =>
+          <button className="project" key={item.id} onClick={() => setSelected(item)}>
+            <Artwork id={item.id}/>
             <span className="project-name">{item.title} <Plus/></span>
             <span className="summary">{item.summary}</span>
           </button>)}

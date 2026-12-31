@@ -24,13 +24,4 @@ export const techGroups = [
       { name: "UI/UX", note: "Interfaces" },
     ],
   },
-  {
-    label: "Hardware",
-    items: [
-      { name: "Arduino", note: "Microcontrollers" },
-      { name: "ESP32", note: "IoT boards" },
-      { name: "Sensors", note: "Signal input" },
-      { name: "IoT", note: "Connected systems" },
-    ],
-  },
 ];
