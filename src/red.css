@@ -1,0 +1,134 @@
+/* Red, black and white art direction. */
+:root {
+  color: #fff; background: #090909;
+  --mint: #fff; --muted: #c4bfc0; --line: #ffffff30;
+  --glass-fill: #24090de8; --glass-border: #ffffff30;
+  --glass-highlight: inset 0 1px 0 #ffffff22;
+}
+::selection { background: #9e1025; color: white }
+:focus-visible { outline-color: #ea5d72 }
+h1,h2 { font-weight: 430; letter-spacing: -.065em }
+.navbar { padding-block: 22px }
+.navbar.solid { background: #15090be0; box-shadow: 0 8px 30px #0002; border-color: #ffffff20 }
+nav a[aria-current]::before { background: #e43550; box-shadow: 0 0 15px #e4355080 }
+.pill,.circle,.toggle,.socials a { border-color: #ffffff55; background: #ffffff08; color: white }
+.pill:hover,.circle:hover,.socials a:hover { color: #111; background: #fff; border-color: #fff }
+.talk { background: #840c21; border-color: #b72d42 }
+.logo { width: 60px }
+.atmosphere { opacity: .25 }
+#hero { height: 185svh; margin-bottom: -45svh }
+.stage { background: #090909 }
+.valley { background: radial-gradient(ellipse at 80% 42%,#72091f 0%,#2d070f 35%,#090909 69%); transform: none }
+.stage::after { background: #090909 }
+.hero-kicker { position: absolute; left: var(--edge); top: 22%; font-size: 15px; color: #d4c6ca; opacity: calc(1 - var(--p)*3) }
+.stage h1 {
+  left: var(--edge); top: 29%; z-index: 2; font-size: clamp(70px,11.5vw,200px);
+  line-height: .86; font-weight: 430; letter-spacing: -.07em; color: #fff;
+  transform: translateY(calc(var(--p)*-100px)); padding: 0;
+}
+.stage h1 span { display: block }
+.stage h1 span + span { padding-left: 8vw; margin-top: .1em }
+.sculpture,.sculpture.live { left: 29%; width: 85%; top: -2%; transform: none }
+.sculpture:not(.live) { filter: grayscale(1); opacity: .6; transform: none }
+.hero-base { bottom: 6svh; z-index: 2 }
+.hero-base p { font-size: clamp(16px,1.3vw,22px); line-height: 1.4; letter-spacing: -.02em }
+.explore { display: flex; flex-direction: row-reverse; gap: 18px; font-size: 15px }
+.explore .circle { width: 56px; height: 56px; background: white; color: #111; border: none }
+.hero-base .socials a { border-color: #ffffff40 }
+#projects { background: #f5f5f3; color: #151515; padding-block: clamp(75px,9vw,150px); --mint: #7b0920; --muted: #5f595b; --line: #19191930 }
+#projects .section-heading { align-items: end; margin-bottom: 64px }
+#projects h2 { font-size: clamp(52px,7vw,115px); line-height: .97 }
+#projects .section-heading .pill { color: #151515; border-color: #15151555; background: transparent }
+#projects .section-heading .pill:hover { background: #7b0920; color: #fff }
+.projects { gap: 80px 5vw; align-items: start }
+.project:nth-child(even) { margin-top: 130px }
+.project .art { border-radius: 4px; box-shadow: 0 20px 35px #00000014 }
+.project-name { font-weight: 500; font-size: clamp(25px,2.6vw,42px); margin-top: 24px; letter-spacing: -.045em }
+.summary { max-width: 42ch; margin-top: 12px }
+.project-strip { transform: none; opacity: 1 }
+.dome { background: radial-gradient(ellipse,#4d1220,#15080d 75%) }
+#designs { background: radial-gradient(ellipse at 50% 50%,#770d24,#360610 75%); padding-top: 95px; padding-bottom: 80px }
+#designs h2 { font-size: clamp(48px,7vw,112px) }
+#designs .section-heading { margin-bottom: 45px }
+.toggle button[aria-pressed=true] { background: #fff; color: #350711 }
+.paper::after { background: linear-gradient(120deg,#ffffff26,transparent 27%),#160609 }
+.zoom { background: #1f060ddd }
+#about { background: #090909; border-bottom: 1px solid #ffffff25 }
+.home-base img { filter: grayscale(1); opacity: .75 }
+.home-base { color: #fff }
+.home-base circle[fill="#093428"] { fill: #280a10 }
+.bio button { text-decoration-color: #be5365; color: #fff }
+.skills dd { color: #c4bfc0 }
+#contact { background: #720c20; padding-top: 80px }
+.contact-intro { font-size: clamp(20px,2vw,32px); margin-bottom: 32px; text-align: left; letter-spacing: -.03em }
+#contact h2 a { font-size: min(15vw,268px); color: #fff }
+#contact h2 svg { color: #fff }
+.address { margin-bottom: 100px }
+.modal-surface { background: linear-gradient(125deg,#ffffff14,transparent 46%),#230b11e8; color: #fff; --mint: #fff; --muted: #d1c3c6; border-color: #ffffff40 }
+.modal-surface .dismiss { background: #270b13ee; color: white; border-color: #ffffff60 }
+.modal-surface .dismiss:hover { color: #111 }
+.modal-surface .description p { color: #d1c3c6 }
+.modal-surface .description p+p { color: #fff }
+dialog::backdrop { background: #10030780 }
+@media(max-width:920px) {
+  .project:nth-child(even) { margin-top: 80px }
+}
+@media(max-width:720px) {
+  .navbar { padding-block: 16px }
+  .navbar.solid { padding-block: 10px }
+  .navbar.solid nav.open,nav.open { background: #21090ff5 }
+  .hero-kicker { top: 19%; font-size: 13px }
+  .stage h1 { top: 26%; left: 6vw; font-size: 17vw; line-height: .94 }
+  .stage h1 span + span { padding-left: 10vw }
+  .sculpture,.sculpture.live { width: 125%; left: 1%; top: 9%; height: 84% }
+  .sculpture:not(.live) { width: 110%; left: 4%; top: 27%; height: 54%; background-size: contain }
+  .hero-base { grid-template-columns: 1fr auto; gap: 24px; bottom: 4svh }
+  .hero-base p { font-size: 14px; grid-column: 1; }
+  .hero-base .socials { grid-column: 2; flex-direction: column; gap: 6px }
+  .hero-base .socials a { width: 32px; height: 32px }
+  .explore { grid-column: 1 / -1; grid-row: 2; justify-self: start; font-size: 14px }
+  .explore .circle { width: 40px; height: 40px }
+  #projects .section-heading { align-items: start; gap: 24px; margin-bottom: 40px }
+  .projects { gap: 45px }
+  .project:nth-child(even) { margin-top: 0 }
+  #designs { padding-top: 70px }
+  #designs .section-heading { margin-bottom: 30px }
+  .address { margin-bottom: 70px }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .hero-kicker { top: 24%; font-size: 12px }
+  .stage h1 { top: 34%; font-size: 12svh }
+  .hero-base p { font-size: 12px }
+  .hero-base { bottom: 20px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #hero { height: 100svh; margin-bottom: 0 }
+}
+
+/* Typography-led opening, with no sculpture or fallback image. */
+#hero { height: 100svh; min-height: 650px; margin: 0 }
+.stage { position: relative; height: 100%; min-height: inherit }
+.stage::after { display: none }
+.valley {
+  background: radial-gradient(ellipse at 85% 75%,#5c081c 0%,transparent 55%),
+    radial-gradient(ellipse at 5% 10%,#36060e,transparent 60%),#090909;
+}
+.hero-kicker { top: 20%; opacity: 1 }
+.stage h1 {
+  top: 28%; left: var(--edge); right: var(--edge);
+  font-size: min(18.5vw,27svh); line-height: .8;
+  transform: none; opacity: 1;
+}
+.stage h1 span + span { padding: 0; margin-top: .07em; text-align: right }
+.hero-base { opacity: 1; transform: none }
+@media(max-width:720px) {
+  #hero { min-height: 620px }
+  .hero-kicker { top: 22% }
+  .stage h1 { top: 34%; font-size: 20vw; line-height: .9 }
+  .stage h1 span + span { margin-top: .16em }
+}
+@media(max-height:540px) and (orientation:landscape) {
+  #hero { min-height: 430px }
+  .hero-kicker { top: 21% }
+  .stage h1 { top: 30%; font-size: 23svh }
+}

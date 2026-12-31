@@ -40,7 +40,7 @@ const fragmentShader = `
   void main() {
     float d = length(gl_PointCoord-.5);
     float a = 1.-smoothstep(.12,.5,d);
-    gl_FragColor = vec4(mix(vec3(.33,.98,.76),vec3(.85,1.,.92),kind),a*light);
+    gl_FragColor = vec4(mix(vec3(.9,.12,.18),vec3(1.,.85,.85),kind),a*light);
   }
 `;
 

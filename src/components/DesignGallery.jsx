@@ -155,7 +155,7 @@ export default function DesignGallery() {
   </div>;
   return <section ref={section} className="section" id="designs" onKeyDown={keyboard} aria-label="Design gallery">
     <div className="section-heading">
-      <h2>Design gallery</h2>
+      <h2>Off the canvas.</h2>
       <div className="gallery-actions">
         {!grid && !reducedMotion && count > 1 && <button className="circle" aria-label={playing ? "Pause slideshow" : "Play slideshow"}
           onClick={() => setPlaying(!playing)}>{playing ? <Pause size={16}/> : <Play size={16}/>}</button>}
