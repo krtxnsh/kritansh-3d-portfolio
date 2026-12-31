@@ -273,9 +273,8 @@ figcaption { margin: 26px auto 0; width: min(100%,475px); pointer-events: auto }
   #about .pill { padding: 10px 14px; gap: 6px; font-size: 14px }
 }
 
-.memory,.ride { position: relative }
-.memory > img,.ride > img { position: absolute; inset: 0 }
-.memory span,.ride span { position: absolute; pointer-events: none; letter-spacing: -.055em }
-.memory::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff0d880, #fff2df80 17%, transparent 42%) }
-.memory span { z-index: 1; top: 10%; color: #3e2116; font: 500 8.8cqw/1 Georgia,serif; text-shadow: 0 0 16px #fff6eaae }
+.project:hover .memory > img { scale: 1 }
+.ride { position: relative }
+.ride > img { position: absolute; inset: 0 }
+.ride span { position: absolute; pointer-events: none; letter-spacing: -.055em }
 .ride span { bottom: 11%; font-size: 9cqw; font-weight: 610; color: #c4ffea }

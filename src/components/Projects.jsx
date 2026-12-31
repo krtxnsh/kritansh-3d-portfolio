@@ -16,10 +16,7 @@ function Artwork({ id }) {
           </div>)}
       </div>)}</div>}
     {id === "rebuild" && image("village_hero_v2.webp")}
-    {id === "memory" && <>
-      {image("family.jpg")}
-      <span>MemoryBridge</span>
-    </>}
+    {id === "memory" && image("memorybridge-mira.webp")}
     {id === "ride" && <>
       {image("route.svg")}
       <span>RideConnect</span>
