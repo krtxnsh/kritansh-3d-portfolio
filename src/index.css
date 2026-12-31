@@ -194,7 +194,7 @@ nav a[aria-current]::before {
 .project-name svg { transition: transform .3s }
 .project:hover .project-name { color: var(--mint) }
 .project:hover .project-name svg { transform: rotate(90deg) }
-.summary,.bio > p + p,.skills p,.description p { color: var(--muted); line-height: 1.55; font-size: clamp(16px,1.23vw,21px); letter-spacing: -.015em }
+.summary,.bio > p + p,.description p { color: var(--muted); line-height: 1.55; font-size: clamp(16px,1.23vw,21px); letter-spacing: -.015em }
 .dome { background: radial-gradient(ellipse at center,#326958,#011411 70%); perspective: 140cqw }
 .sphere,.latitude,.latitude div { transform-style: preserve-3d; position: absolute }
 .sphere { transform: rotate(-19deg) rotateX(8deg); transition: transform .8s, scale .8s }
@@ -232,13 +232,33 @@ figure img { margin: auto; max-width: 100%; height: min(73dvh,calc(100dvh - 190p
 figcaption { margin: 26px auto 0; width: min(100%,475px); pointer-events: auto }
 
 /* Profile and footer */
-#about { display: grid; grid-template-columns: 40% 1fr; gap: 5% }
-#about .pill { margin-top: 32px }
-.bio > p:first-child { font-size: clamp(28px,3vw,56px); line-height: 1.12; letter-spacing: -.047em }
-.bio > p + p { margin: 24px 0 44px; max-width: 62ch }
-.skills { scroll-margin-top: 105px; display: grid; grid-template-columns: 31% 1fr; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line) }
-.skills h3 { font-size: clamp(17px,1.4vw,24px); letter-spacing: -.03em }
-.skills p { font-size: clamp(15px,1.1vw,20px) }
+#about {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(24px,2.6vw,44px) 5%;
+  align-items: start;
+}
+#about > .pill { justify-self: start }
+.home-base { position: relative; width: min(100%,510px); color: var(--mint) }
+.home-base img { width: 100%; height: auto }
+.home-base svg { position: absolute; inset: 0; width: 100% }
+.home-base p {
+  position: absolute; top: 40%; left: 66%; transform: translateY(-50%);
+  font-size: clamp(14px,1.22vw,19px); font-weight: 510; letter-spacing: -.025em;
+}
+.bio { grid-area: 1 / 2 / 4 / 3; max-width: 75ch }
+.bio > p:first-child { font-size: clamp(28px,3vw,56px); line-height: 1.12; letter-spacing: -.047em; text-wrap: balance }
+.bio > p + p { margin-top: 1em; max-width: 63ch; text-wrap: pretty }
+.bio button {
+  color: var(--mint); letter-spacing: inherit; text-decoration: underline;
+  text-underline-offset: .2em; text-decoration-color: #a1f5c77a;
+}
+.bio button:hover { text-decoration-color: currentColor }
+#stack { margin: clamp(26px,2.5vw,44px) 0 0; scroll-margin-top: 105px }
+.skills { display: grid; grid-template-columns: 26% 1fr; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--line) }
+.skills dt { font-size: clamp(16px,1.26vw,22px); letter-spacing: -.03em; font-weight: 530 }
+.skills dd { color: var(--muted); font-size: clamp(15px,1.1vw,20px); line-height: 1.5; margin: 0; text-wrap: pretty }
 #contact { text-align: center; padding-bottom: 32px; background: linear-gradient(#041912 1%,#021a12ab 60%,#001610), url(/valley.webp) center bottom / cover }
 #contact h2 a { display: inline-flex; font-size: min(15vw,268px); letter-spacing: -.067em; align-items: center }
 #contact h2 svg { height: 1em; width: 1em; stroke-width: 1.4; color: var(--mint); transition: transform .35s }
@@ -254,9 +274,10 @@ figcaption { margin: 26px auto 0; width: min(100%,475px); pointer-events: auto }
 }
 @media(max-width: 920px) {
   .prints { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 5vw }
-  #about { grid-template-columns: 1fr; gap: 38px }
-  #about > div:first-child { display: flex; justify-content: space-between; align-items: center }
-  #about .pill { margin: 0 }
+  #about { grid-template-columns: 1fr auto; grid-template-rows: auto; align-items: center; row-gap: 24px }
+  #about > .pill { grid-area: 1 / 2 }
+  .home-base { grid-column: 1 / -1; width: min(100%,360px); justify-self: center }
+  .bio { grid-area: auto / 1 / auto / -1; max-width: none }
 }
 @media(max-width: 720px) {
   h2 { font-size: clamp(36px,10.7vw,60px) }
@@ -265,12 +286,12 @@ figcaption { margin: 26px auto 0; width: min(100%,475px); pointer-events: auto }
   .project-name { margin-top: 16px }
   .controls { gap: 8px }
   .controls p { font-size: 12px }
-  .skills { grid-template-columns: 1fr; gap: 10px }
+  .skills { grid-template-columns: 1fr; gap: 6px }
   .credits { display: grid; grid-template-columns: 1fr auto; font-size: 12px; text-align: left }
   .credits .socials { grid-area: 1 / 1 / 2 / 3; justify-self: center; margin-bottom: 24px }
   .address { gap: 8px }
   .address .circle { width: 36px; height: 36px }
-  #about .pill { padding: 10px 14px; gap: 6px; font-size: 14px }
+  #about > .pill { padding: 10px 14px; gap: 6px; font-size: 14px }
 }
 
 .project:hover .memory > img { scale: 1 }

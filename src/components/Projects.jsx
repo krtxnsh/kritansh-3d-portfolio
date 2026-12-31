@@ -3,6 +3,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { projects } from "../data/projects";
 import { GithubIcon } from "./icons";
 import Modal from "./Modal";
+import { tilt } from "./tilt";
 
 function Artwork({ id }) {
   const image = (file, key) => <img key={key} src={"/projects/" + file} alt="" loading="lazy"/>;
@@ -36,14 +37,20 @@ export default function Projects() {
       </div>
       <div className="projects">
         {projects.map(item =>
-          <button className="project" key={item.id} onClick={() => setSelected(item)}>
+          <button className="project" key={item.id} {...tilt} onClick={() => setSelected(item)}>
             <Artwork id={item.id}/>
             <span className="project-name">{item.title} <Plus/></span>
             <span className="summary">{item.summary}</span>
           </button>)}
       </div>
     </div>
-    {selected && <Modal label={selected.title} close={() => setSelected(null)}>
+    {selected && <ProjectDialog selected={selected} close={() => setSelected(null)}/>}
+  </section>;
+}
+
+export function ProjectDialog({ selected, close }) {
+  return (
+    <Modal label={selected.title} close={close}>
       <article>
         <Artwork id={selected.id}/>
         <div className="description">
@@ -54,6 +61,6 @@ export default function Projects() {
             View on GitHub <ArrowUpRight size={17}/></a>}
         </div>
       </article>
-    </Modal>}
-  </section>;
+    </Modal>
+  );
 }

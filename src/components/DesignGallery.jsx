@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Orbit, Grid2X2, Maximize2, Pause, Play } from "l
 import { posters } from "../data/posters";
 import { useMediaFlags } from "../useMediaFlags";
 import Modal from "./Modal";
+import { tilt } from "./tilt";
 import "./gallery.css";
 
 const count = posters.length;
@@ -166,7 +167,7 @@ export default function DesignGallery() {
     </div>
     {count > 0 && (grid ?
       <div className="prints">{posters.map((poster, i) =>
-        <button key={poster.image} onClick={() => show(i)}>
+        <button key={poster.image} {...tilt} onClick={() => show(i)}>
           <img loading="lazy" src={poster.thumbnail} alt=""/>
           {poster.title}<small>{poster.category}</small>
         </button>)}</div>
