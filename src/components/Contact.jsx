@@ -29,7 +29,6 @@ export default function Contact() {
     setTimeout(() => setStatus(""), 2500);
   }
   return <footer id="contact" className="section">
-    <p className="contact-intro">Have something in mind?</p>
     <h2><a href={"mailto:" + email}>Let’s talk <ArrowUpRight/></a></h2>
     <div className="address">
       <a href={"mailto:" + email}>{email}</a>

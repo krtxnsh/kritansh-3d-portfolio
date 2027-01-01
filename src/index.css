@@ -2,11 +2,11 @@
 
 :root {
   font-family: "Geist Variable", Arial, sans-serif;
-  color: #fff6f7;
-  background: #190709;
-  --mint: #f5aeb4;
-  --muted: #c4afb1;
-  --line: #f9cdd138;
+  color: #f5fff9;
+  background: #041912;
+  --mint: #a1f5c7;
+  --muted: #abc4b9;
+  --line: #c5f9de38;
   --edge: max(5vw, (100vw - 1580px)/2);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -16,11 +16,11 @@
 body,h1,h2,h3,p,figure { margin: 0 }
 body { min-width: 300px }
 body:has(dialog[open]) { overflow: hidden }
-::selection { color: #1f0a0c; background: var(--mint) }
+::selection { color: #061f18; background: var(--mint) }
 button,a { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation }
 button { background: none; border: none; padding: 0 }
 a { text-decoration: none }
-:focus-visible { outline: 3px solid #ff8b95; outline-offset: 5px }
+:focus-visible { outline: 3px solid #76ffb9; outline-offset: 5px }
 img,svg { display: block }
 h1,h2,h3 { line-height: 1; font-weight: 520; letter-spacing: -.065em }
 h2 { font-size: clamp(46px,6.6vw,112px) }
@@ -31,11 +31,11 @@ h2 { font-size: clamp(46px,6.6vw,112px) }
   border-radius: 100px;
   transition: color .24s, background-color .24s, border-color .24s;
 }
-.pill,.circle { border: 1px solid #ffdade7a }
+.pill,.circle { border: 1px solid #d4ffec7a }
 .pill { font-size: 15px; font-weight: 500; letter-spacing: -.02em; gap: 12px; padding: 12px 21px }
 .circle,.socials a { width: 44px; height: 44px }
 .pill:hover,.circle:hover,.explore:hover .circle,.socials a:hover {
-  background-color: var(--mint); border-color: var(--mint); color: #1f0a0c;
+  background-color: var(--mint); border-color: var(--mint); color: #061f18;
 }
 .navbar {
   position: fixed;
@@ -49,7 +49,7 @@ h2 { font-size: clamp(46px,6.6vw,112px) }
 }
 .solid {
   padding-block: 14px;
-  background: #1a0608e8;
+  background: #031a14e8;
   backdrop-filter: blur(18px);
 }
 .logo { justify-self: start; display: flex; align-items: center; height: 42px }
@@ -58,9 +58,9 @@ nav a { position: relative; padding-block: 12px; font-size: 15px; letter-spacing
 nav a:hover, .logo:hover, .credits a:hover { color: var(--mint) }
 nav a[aria-current]::before {
   content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--mint); left: -14px; top: calc(50% - 3px); box-shadow: 0 0 10px #ff949e80;
+  background: var(--mint); left: -14px; top: calc(50% - 3px); box-shadow: 0 0 10px #81ffbf80;
 }
-.talk { justify-self: end; background: #fff0f109 }
+.talk { justify-self: end; background: #edfff409 }
 .menu { display: none }
 #hero { height: 219svh; margin-bottom: -78svh; --p: 0 }
 .stage {
@@ -77,12 +77,12 @@ nav a[aria-current]::before {
 }
 .valley,.stage::after { position: absolute; inset: 0; pointer-events: none }
 .valley {
-  background: linear-gradient(#1604060d 50%,#19060800 64%,#1404057a 100%),url(/valley.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(#0116100d 50%,#03191200 64%,#01140f7a 100%),url(/valley.webp) center / 100% 100% no-repeat;
   transform: scale(calc(1 + var(--p)*.35));
   transform-origin: 50% 67%;
 }
 .stage::after {
-  content: ""; background: #190709; opacity: clamp(0,(var(--p) - .68)*3.5,1);
+  content: ""; background: #041912; opacity: clamp(0,(var(--p) - .68)*3.5,1);
 }
 .stage h1 {
   position: absolute; left: 50%; top: 28.5%;
@@ -91,7 +91,7 @@ nav a[aria-current]::before {
   font-weight: 560;
   letter-spacing: -.059em;
   padding-right: .075em;
-  color: #fff4f5;
+  color: #f2fff5;
   opacity: calc(1 - var(--p)*2.8);
 }
 .sculpture {
@@ -113,10 +113,10 @@ nav a[aria-current]::before {
 .hero-base p { font-size: clamp(21px,1.95vw,37px); letter-spacing: -.044em; line-height: 1.12; font-weight: 460 }
 .explore { display: grid; justify-items: center; gap: 12px; font-size: 13px; font-weight: 440; letter-spacing: -.01em }
 .socials { display: flex; gap: 9px; justify-self: end }
-.socials a { border: 1px solid #ffdcdf69; background: #1b070930 }
+.socials a { border: 1px solid #d6ffeb69; background: #041b1430 }
 .section { position: relative; padding: clamp(78px,9vw,164px) var(--edge); scroll-margin-top: 55px }
 @media(max-aspect-ratio: 6/5) {
-  .valley { background-size: cover, auto 100%; background-image: linear-gradient(transparent 55%, #15030533 66%, #150305dd 100%), url(/valley.webp) }
+  .valley { background-size: cover, auto 100%; background-image: linear-gradient(transparent 55%, #00150e33 66%, #00150edd 100%), url(/valley.webp) }
   .sculpture:not(.live) { height: min(105svh,140vw); top: calc((100% - min(105svh,140vw))/2 + 6%); transform: translateY(calc(var(--p)*-10%)) }
   .sculpture:not(.live) { transform: scale(calc(1 + var(--p)*1.6)) }
   .stage h1 { font-size: 22.6vw; top: 29% }
@@ -129,7 +129,7 @@ nav a[aria-current]::before {
   .menu { grid-column: 3; grid-row: 1; display: flex; width: 36px; height: 42px }
   .talk { grid-column: 2; grid-row: 1; padding: 9px 16px; font-size: 14px }
   nav { display: none }
-  nav.open { display: grid; gap: 4px; position: absolute; inset: 100% 0 auto; background: #1a0608; padding: 16px 10vw 36px }
+  nav.open { display: grid; gap: 4px; position: absolute; inset: 100% 0 auto; background: #031a14; padding: 16px 10vw 36px }
   nav a { font-size: 26px; letter-spacing: -.05em }
   .stage h1 { top: 28%; font-size: min(24vw,31svh) }
   .sculpture.live { transform: translateY(calc(2% - var(--p)*2%)) }
@@ -195,16 +195,16 @@ nav a[aria-current]::before {
 .project:hover .project-name { color: var(--mint) }
 .project:hover .project-name svg { transform: rotate(90deg) }
 .summary,.bio > p + p,.description p { color: var(--muted); line-height: 1.55; font-size: clamp(16px,1.23vw,21px); letter-spacing: -.015em }
-.dome { background: radial-gradient(ellipse at center,#693a3e,#140405 70%); perspective: 140cqw }
+.dome { background: radial-gradient(ellipse at center,#326958,#011411 70%); perspective: 140cqw }
 .sphere,.latitude,.latitude div { transform-style: preserve-3d; position: absolute }
 .sphere { transform: rotate(-19deg) rotateX(8deg); transition: transform .8s, scale .8s }
 .project:hover .sphere { transform: rotate(-10deg) rotateX(18deg) rotateY(15deg) }
 .latitude img { position: absolute; width: 12cqw; height: 11.8cqw; border-radius: .5cqw; transform: translate(-50%,-50%); backface-visibility: hidden }
 dialog { position: fixed; padding: 0; border: none; background: transparent; width: 100%; height: 100%; max-width: none; max-height: none; color: inherit }
 dialog[open] { display: grid; justify-items: center; align-items: safe center; padding: 64px 5vw 32px }
-dialog::backdrop { backdrop-filter: blur(18px); background: #0d0304ef }
-.dismiss { position: fixed; top: 16px; right: 3vw; background: #1f0a0c; z-index: 1 }
-article { background: #270e10; width: min(100%,660px); border-radius: 16px; overflow: hidden }
+dialog::backdrop { backdrop-filter: blur(18px); background: #010d0bef }
+.dismiss { position: fixed; top: 16px; right: 3vw; background: #061f18; z-index: 1 }
+article { background: #09271f; width: min(100%,660px); border-radius: 16px; overflow: hidden }
 article .art { border-radius: 0 }
 .description { padding: clamp(24px,3vw,46px) }
 .description h3 { font-size: clamp(30px,3vw,52px) }
@@ -213,10 +213,10 @@ article .art { border-radius: 0 }
 .description a { margin-top: 24px }
 
 /* Gallery and contact sheet */
-#designs { background: radial-gradient(ellipse at center, #491b1f85, #0c03039e 75%); overflow: clip }
+#designs { background: radial-gradient(ellipse at center, #13493485, #010c099e 75%); overflow: clip }
 .toggle { display: flex; border: 1px solid var(--line); padding: 4px; border-radius: 40px }
 .toggle button { display: flex; gap: 8px; align-items: center; padding: 10px 17px; border-radius: 40px; font-size: 14px }
-.toggle button[aria-pressed=true] { color: #240a0d; background: var(--mint) }
+.toggle button[aria-pressed=true] { color: #062418; background: var(--mint) }
 .controls { width: min(100%,475px); margin: auto; text-align: center }
 .controls button { flex: none }
 .controls h3 { font-size: clamp(19px,1.7vw,30px); letter-spacing: -.035em }
@@ -252,14 +252,14 @@ figcaption { margin: 26px auto 0; width: min(100%,475px); pointer-events: auto }
 .bio > p + p { margin-top: 1em; max-width: 63ch; text-wrap: pretty }
 .bio button {
   color: var(--mint); letter-spacing: inherit; text-decoration: underline;
-  text-underline-offset: .2em; text-decoration-color: #f5aeb47a;
+  text-underline-offset: .2em; text-decoration-color: #a1f5c77a;
 }
 .bio button:hover { text-decoration-color: currentColor }
 #stack { margin: clamp(26px,2.5vw,44px) 0 0; scroll-margin-top: 105px }
 .skills { display: grid; grid-template-columns: 26% 1fr; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--line) }
 .skills dt { font-size: clamp(16px,1.26vw,22px); letter-spacing: -.03em; font-weight: 530 }
 .skills dd { color: var(--muted); font-size: clamp(15px,1.1vw,20px); line-height: 1.5; margin: 0; text-wrap: pretty }
-#contact { text-align: center; padding-bottom: 32px; background: linear-gradient(#190709 1%,#1a0607ab 60%,#160305), url(/valley.webp) center bottom / cover }
+#contact { text-align: center; padding-bottom: 32px; background: linear-gradient(#041912 1%,#021a12ab 60%,#001610), url(/valley.webp) center bottom / cover }
 #contact h2 a { display: inline-flex; font-size: min(15vw,268px); letter-spacing: -.067em; align-items: center }
 #contact h2 svg { height: 1em; width: 1em; stroke-width: 1.4; color: var(--mint); transition: transform .35s }
 #contact h2 a:hover svg { transform: translate(5%,-5%) }
@@ -298,4 +298,4 @@ figcaption { margin: 26px auto 0; width: min(100%,475px); pointer-events: auto }
 .ride { position: relative }
 .ride > img { position: absolute; inset: 0 }
 .ride span { position: absolute; pointer-events: none; letter-spacing: -.055em }
-.ride span { bottom: 11%; font-size: 9cqw; font-weight: 610; color: #ffcdd1 }
+.ride span { bottom: 11%; font-size: 9cqw; font-weight: 610; color: #c4ffea }

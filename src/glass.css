@@ -1,25 +1,25 @@
 /* Frosted surfaces share the site's emerald palette. */
 :root {
-  --glass-fill: #301113d9;
-  --glass-border: #ffd6da32;
-  --glass-highlight: inset 0 1px 0 #fff2f326;
+  --glass-fill: #0b3028d9;
+  --glass-border: #cffff032;
+  --glass-highlight: inset 0 1px 0 #f0fff526;
 }
 .navbar.solid {
-  background: linear-gradient(120deg,#351618cc,#1a0608c9);
+  background: linear-gradient(120deg,#10352acc,#031a14c9);
   border-bottom: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), 0 10px 40px #12030426;
+  box-shadow: var(--glass-highlight), 0 10px 40px #00120d26;
   -webkit-backdrop-filter: blur(28px) saturate(150%);
   backdrop-filter: blur(28px) saturate(150%);
 }
 .pill,.circle,.toggle {
-  background: linear-gradient(135deg,#ffdcdf15,#ffb4bb05), #250b0d70;
+  background: linear-gradient(135deg,#d6fff515,#a7ffdf05), #06251b70;
   box-shadow: var(--glass-highlight), 0 5px 20px #00000014;
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
 }
 .pill:hover,.circle:hover {
   background: var(--mint);
-  box-shadow: inset 0 1px 0 #fff8, 0 6px 25px #f755631a;
+  box-shadow: inset 0 1px 0 #fff8, 0 6px 25px #38f7a51a;
 }
 .toggle button[aria-pressed=true] {
   box-shadow: inset 0 1px 0 #fff9, 0 3px 10px #0003;
@@ -28,37 +28,37 @@
   transform: perspective(1200px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
   transition: transform .25s ease-out;
 }
-.project .art { position: relative; box-shadow: 0 18px 38px #0003, inset 0 0 0 1px #ffd8db20 }
+.project .art { position: relative; box-shadow: 0 18px 38px #0003, inset 0 0 0 1px #d1ffe920 }
 .project .art::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(circle at var(--shine-x,50%) var(--shine-y,0%),#fff0f12b,transparent 55%);
-  box-shadow: inset 0 0 0 1px #ffd8db35;
+  background: radial-gradient(circle at var(--shine-x,50%) var(--shine-y,0%),#edfff32b,transparent 55%);
+  box-shadow: inset 0 0 0 1px #d1ffe935;
   opacity: 0; transition: opacity .3s;
 }
 .project:hover .art::after { opacity: 1 }
 .prints img { border-radius: 7px; box-shadow: 0 15px 26px #0004 }
 dialog[open] { padding: 28px max(16px,4vw); overflow-y: auto }
 dialog::backdrop {
-  background: #13030475;
+  background: #00130e75;
   -webkit-backdrop-filter: blur(22px) saturate(80%);
   backdrop-filter: blur(22px) saturate(80%);
   animation: glass-backdrop .35s ease-out both;
 }
 .modal-surface {
   position: relative; width: min(100%,740px); padding: 14px;
-  border: 1px solid #ffe0e247; border-radius: 30px;
-  background: linear-gradient(125deg,#ffdbdf15,transparent 46%),var(--glass-fill);
-  box-shadow: inset 0 1px 0 #fff5f640, inset 0 -1px 0 #ffdcdf10, 0 28px 90px #0009;
+  border: 1px solid #dafff547; border-radius: 30px;
+  background: linear-gradient(125deg,#d5ffef15,transparent 46%),var(--glass-fill);
+  box-shadow: inset 0 1px 0 #f3fff840, inset 0 -1px 0 #d6ffe710, 0 28px 90px #0009;
   -webkit-backdrop-filter: blur(32px) saturate(145%);
   backdrop-filter: blur(32px) saturate(145%);
   animation: glass-arrive .5s cubic-bezier(.16,1,.3,1) both;
 }
 .modal-surface .dismiss {
   position: absolute; top: 25px; right: 25px;
-  background: #2a0d10dd; border-color: #fff2f36b;
-  color: #fff6f7; box-shadow: inset 0 1px 0 #fff3, 0 3px 18px #0005;
+  background: #082a20dd; border-color: #f0fff56b;
+  color: #f5fff9; box-shadow: inset 0 1px 0 #fff3, 0 3px 18px #0005;
 }
-.modal-surface .dismiss:hover { background: var(--mint); color: #1f0a0c }
+.modal-surface .dismiss:hover { background: var(--mint); color: #061f18 }
 .modal-surface article { width: 100%; border-radius: 18px; background: transparent }
 .modal-surface article .art { border-radius: 18px }
 .modal-surface .description { padding: clamp(24px,3vw,38px) clamp(10px,2.5vw,30px) 20px }
@@ -78,7 +78,7 @@ dialog::backdrop {
 @keyframes glass-backdrop { from { opacity: 0 } to { opacity: 1 } }
 @media(max-width:720px) {
   .navbar.solid nav.open {
-    background: #290d0ff5; border-bottom: 1px solid var(--glass-border);
+    background: #08291ff5; border-bottom: 1px solid var(--glass-border);
     box-shadow: 0 20px 30px #0003;
   }
   .modal-surface { padding: 10px; border-radius: 24px }
